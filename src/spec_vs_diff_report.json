@@ -1,0 +1,35 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T14:24:01.606Z",
+  "summary": "REQ-2 and REQ-3 appear implemented in the updated FounderCertificateModal rendering (uses certificateTitle/description/mission) and download behavior (per diff summary text). REQ-1 backend content updates are partially evidenced via the new migration module, but the diff snippet does not show updates to initializeFounderCertificate/getFounderCertificate in backend/main.mo, so end-to-end REQ-1 acceptance criteria cannot be confirmed from provided evidence. The diff also introduces an unrequested migration mechanism/file.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Update the backend founder certificate default/issued content so it is clean, consistent, and free of typos, and ensure initializeFounderCertificate/getFounderCertificate return the updated values after initialization.",
+      "reason": "The diff adds a migration module that sets updated certificate text, but the provided (truncated) backend/main.mo snippet does not show any changes to initializeFounderCertificate or getFounderCertificate implementations to confirm that calling initializeFounderCertificate sets/returns the updated values as required.",
+      "evidence": [
+        "backend/main.mo (truncated; initializeFounderCertificate/getFounderCertificate not shown)",
+        "backend/migration.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added backend state migration module and wired migration into the actor.",
+      "reason": "The BuildRequest only asked to update founder certificate content and frontend rendering/download behavior; it did not request adding a migration system/file.",
+      "evidence": [
+        "backend/migration.mo",
+        "backend/main.mo (with migration = Migration.run)"
+      ]
+    }
+  ],
+  "confidence": 0.6,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/components/FounderCertificateModal.tsx",
+    "project_state.json"
+  ]
+}

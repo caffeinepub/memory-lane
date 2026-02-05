@@ -1,0 +1,57 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T14:24:01.643Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Update the backend founder certificate default/issued content so it is clean, consistent, and free of typos, including fixing the current description text and ensuring the certificate fields (name, role, mission, certificateTitle, description, dateIssued, signature) reflect the current product name consistently.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Update the FounderCertificateModal canvas rendering to reflect the updated certificate content and to use the FounderCertificate fields consistently (including rendering certificateTitle and/or description where appropriate), and ensure all visible copy uses the same product name as the backend certificate.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/FounderCertificateModal.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/FounderCertificateModal.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Update the certificate download behavior to use a non-hardcoded filename derived from the certificate data (e.g., based on the certificate holder name and/or dateIssued) instead of the current fixed 'founder-certificate-shivansh-kumar.png'.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/FounderCertificateModal.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/FounderCertificateModal.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/FounderCertificateModal.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Memory Lane is an ICP (Internet Computer) web app for sharing “memories” (posts with title/story and optional image), interacting via emoji reactions and comments, viewing user profiles, and tracking community stats/analytics. The frontend is a React SPA using TanStack Router + React Query and authenticates via Internet Identity. The backend is a Motoko canister with role-based access control (first registered principal becomes admin) and includes an ExternalBlob storage mixin to support image uploads and blob lifecycle/GC management. Posts are ordered by recent activity and may receive an automatic supportive message if the story contains distress keywords. The app also includes an analytics dashboard (daily post activity) and a downloadable founder’s certificate rendered on a canvas.",
+  "existing_features": [
+    {
+      "id": "IF-1",
+      "title": "Internet Identity authentication (login/logout + persisted delegation)",
+      "synonyms": [
+        "II auth",
+        "DFINITY AuthClient login"
+      ],
+      "description": "Provides authentication via Internet Identity using @dfinity/auth-client, including persisted identity loading on app start, login/logout actions, and login status state (initializing/idle/logging-in/success/error).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-2",
+      "title": "Backend actor creation with identity-aware configuration",
+      "synonyms": [
+        "useActor",
+        "authenticated/anonymous actor"
+      ],
+      "description": "Creates an ICP canister actor with or without an identity; recreates actor when identity changes, triggers access-control initialization when supported, and invalidates/refetches React Query caches on actor changes.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-3",
+      "title": "Role-based access control (admin/user/guest)",
+      "synonyms": [
+        "AccessControl module",
+        "RBAC"
+      ],
+      "description": "Implements roles with permissions checks. The first principal to call initialize becomes admin; subsequent principals become users. Admins can assign roles. Guest is used for anonymous callers.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-4",
+      "title": "User profile creation and retrieval",
+      "synonyms": [
+        "Profile setup",
+        "saveCallerUserProfile"
+      ],
+      "description": "Supports storing a simple UserProfile (name) for the caller, retrieving the caller’s profile, and fetching a user profile (restricted to self or admin). Tracks new users to increment totalUsers.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-5",
+      "title": "Post feed retrieval and sorting by recent activity",
+      "synonyms": [
+        "getAllPosts",
+        "recent activity sort"
+      ],
+      "description": "Fetches all posts publicly and returns them sorted by lastActivity (new posts, comments, or reactions bump activity). Frontend renders posts in a responsive grid feed.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-6",
+      "title": "Create memory posts with optional image upload",
+      "synonyms": [
+        "createPost",
+        "image post"
+      ],
+      "description": "Authenticated users can create posts with title/story and optional ExternalBlob image. Frontend supports client-side image size validation, preview, and upload progress via ExternalBlob.withUploadProgress.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-7",
+      "title": "Automatic supportive response for distress-related content",
+      "synonyms": [
+        "supportive message",
+        "distress keyword detection"
+      ],
+      "description": "Backend scans story text for distress keywords and attaches a supportiveResponse (message + timestamp) to the post when triggered; frontend displays the response on the post card.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-8",
+      "title": "Comments on posts",
+      "synonyms": [
+        "addComment",
+        "post comments"
+      ],
+      "description": "Authenticated users can add comments to a post; comments store author principal, text, and timestamp. UI supports toggling comment visibility and adding comments inline.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-9",
+      "title": "Emoji reactions on posts with duplicate-prevention",
+      "synonyms": [
+        "reactToPost",
+        "likes/reactions"
+      ],
+      "description": "Authenticated users can react to posts with an emoji. Backend prevents multiple reactions by the same user per post; frontend provides an emoji picker and disables reacting if already reacted.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-10",
+      "title": "User profile modal with user’s posts summary",
+      "synonyms": [
+        "UserProfileModal",
+        "profile viewer"
+      ],
+      "description": "Frontend modal fetches a user’s profile and their posts, summarizes total posts and total reactions received, and lists their shared memories with timestamps and engagement counts.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-11",
+      "title": "Public app statistics (total users, total posts)",
+      "synonyms": [
+        "getAppStats",
+        "community stats"
+      ],
+      "description": "Backend exposes public stats for totalUsers and totalPosts; header displays a community stats pill when counts are non-zero.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-12",
+      "title": "Analytics data aggregation and dashboard UI",
+      "synonyms": [
+        "getAnalyticsData",
+        "analytics dashboard"
+      ],
+      "description": "Backend computes analytics (total users, total posts, daily activity counts) and requires authenticated user permission. Frontend provides an Analytics Dashboard with metric cards and charts (line/bar) and refetches periodically.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-13",
+      "title": "Founder’s certificate (backend issuance + frontend canvas download)",
+      "synonyms": [
+        "FounderCertificate",
+        "certificate modal"
+      ],
+      "description": "Backend can initialize and serve a FounderCertificate (admin-only initialization). Frontend renders a styled certificate onto a canvas and allows downloading as an image via a modal opened from the footer.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-14",
+      "title": "Blob storage mixin and lifecycle utilities",
+      "synonyms": [
+        "Caffeine storage mixin",
+        "ExternalBlob storage gateway"
+      ],
+      "description": "Includes a Motoko storage mixin providing blob liveness queries, authorized gateway-based dead-blob listing/pruning confirmation, cashier refill/top-up routines, and a simple upload certificate response for blob hashes.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-15",
+      "title": "Theming and modern UI styling",
+      "synonyms": [
+        "dark mode",
+        "Tailwind OKLCH theme"
+      ],
+      "description": "Uses next-themes for dark/light/system themes and Tailwind configuration with OKLCH CSS variables, custom animations (fade/slide/bounce), and consistent component styling for a social-feed aesthetic.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-foundercertificatemodal-canvas-rendering-to-reflect-the-updated-certificate-content-and-to-use-the-foundercertificate-fields-consistently-including-rendering-certificatetitle-and-or-description-where-appropriate-and-ensure-all-visible-copy-uses-the-same-product-name-as-the-backend-certificate",
+      "title": "Update the FounderCertificateModal canvas rendering to reflect the updated certificate content and to use the FounderCertificate fields consistently (including rendering certificateTitle and/or description where appropriate), and ensure all visible copy uses the same product name as the backend certificate.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-certificate-download-behavior-to-use-a-non-hardcoded-filename-derived-from-the-certificate-data-e-g-based-on-the-certificate-holder-name-and-or-dateissued-instead-of-the-current-fixed-founder-certificate-shivansh-kumar-png",
+      "title": "Update the certificate download behavior to use a non-hardcoded filename derived from the certificate data (e.g., based on the certificate holder name and/or dateIssued) instead of the current fixed 'founder-certificate-shivansh-kumar.png'.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Update the founder’s certificate feature (backend/frontend certificate content or behavior adjustments).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Update the backend founder certificate default/issued content so it is clean, consistent, and free of typos, including fixing the current description text and ensuring the certificate fields (name, role, mission, certificateTitle, description, dateIssued, signature) reflect the current product name consistently.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "architectural_notes": [
+    "Frontend uses TanStack Router for page routing (Feed, Analytics) and TanStack React Query for all backend reads/mutations with explicit cache invalidation.",
+    "Internet Identity auth is wrapped in a React context provider; identity persistence is handled via @dfinity/auth-client and DelegationIdentity validity checks.",
+    "Backend uses a dedicated AccessControl module with roles (#admin/#user/#guest); first caller to initialize becomes admin, others become users.",
+    "Frontend creates an authenticated/anonymous canister actor via createActorWithConfig; actor creation triggers initializeAccessControl when the method exists.",
+    "Backend domain model: Post includes comments, reactions, lastActivity, optional image (ExternalBlob), and optional supportiveResponse; PublicPost is a read DTO that converts internal lists to arrays.",
+    "Posts are stored in-memory in a Map and sorted by lastActivity for the feed and user pages.",
+    "Basic server-side analytics are computed on demand by aggregating posts into a day->count map.",
+    "ExternalBlob integration is included via a blob-storage mixin providing gateway authorization, dead-blob pruning confirmation, and cashier refill/top-up utilities.",
+    "UI uses Tailwind (OKLCH-based design tokens) + next-themes for dark/light theme switching; shadcn/radix-style components are used for dialogs/cards/buttons.",
+    "Founder certificate feature spans backend (certificate state) and frontend (canvas rendering + download) with a modal entry point from the footer."
+  ],
+  "known_issues": [
+    "Backend getUserProfile only allows self or admin, but the UI attempts to open other users’ profiles from posts; this will likely trap for normal users.",
+    "FounderCertificateModal auto-calls initializeFounderCertificate when no certificate exists, but backend restricts initialization to admins; non-admin users may trigger an unauthorized trap/error loop.",
+    "PostCard uses useState as an effect to derive imageUrl (sets state during render); should be useEffect to avoid render-loop/React warnings.",
+    "formatTimestampToDay in backend uses hardcoded year/month and a non-calendar day calculation; daily analytics day labels will be incorrect.",
+    "generateSupportiveMessage always returns the first message (no randomness/selection logic), reducing variety and intent.",
+    "Core backend data (posts, profiles, totalUsers, founder certificate) is not stored in stable variables; upgrades/redeploys will lose state. backend/migration.mo is empty.",
+    "AccessControl.getUserRole traps for unregistered principals; if initializeAccessControl isn’t called or fails, several authenticated endpoints can unexpectedly error.",
+    "Analytics page guards only on presence of identity in the UI; backend requires #user permission, so analytics can still fail if role initialization/assignment is not in place.",
+    "Blob storage gateway authorization list must be updated via _caffeineStorageUpdateGatewayPrincipals; if not run, blob deletion confirmation will be unusable for gateways.",
+    "Storage.refillCashier computes Nat.sub(currentBalance, reservedCycles) which can underflow/trap when balance is below the reserved threshold."
+  ],
+  "isFixRequest": false,
+  "gameProjectType": "none",
+  "projectName": "Memory Lane",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

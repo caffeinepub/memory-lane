@@ -1,0 +1,73 @@
+{
+  "kind": "build_request",
+  "title": "Update Founder’s Certificate content and rendering",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Update the backend founder certificate default/issued content so it is clean, consistent, and free of typos, including fixing the current description text and ensuring the certificate fields (name, role, mission, certificateTitle, description, dateIssued, signature) reflect the current product name consistently.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "update founder certificate"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Calling initializeFounderCertificate sets a FounderCertificate record whose mission/description text has no obvious typos (e.g., remove/repair the current 'share elp others' fragment).",
+        "The certificate content uses a consistent app/product name across fields (no conflicting naming between frontend and backend data).",
+        "getFounderCertificate returns the updated values after initialization."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Update the FounderCertificateModal canvas rendering to reflect the updated certificate content and to use the FounderCertificate fields consistently (including rendering certificateTitle and/or description where appropriate), and ensure all visible copy uses the same product name as the backend certificate.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "update founder certificate"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When a certificate exists, the rendered canvas reflects the updated backend certificate values (e.g., name, role, mission, dateIssued, signature) and includes the certificateTitle and/or description in the layout.",
+        "The modal title/description text and the canvas text do not reference a mismatched product name (all user-facing strings are consistent).",
+        "The certificate remains readable and visually well-formatted (no obvious text overlap for typical mission/description lengths)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Update the certificate download behavior to use a non-hardcoded filename derived from the certificate data (e.g., based on the certificate holder name and/or dateIssued) instead of the current fixed 'founder-certificate-shivansh-kumar.png'.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "update founder certificate"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Downloading the certificate produces a PNG whose filename is derived from the loaded certificate data (and is not hardcoded to a specific person).",
+        "The downloaded image is the same canvas content shown in the modal."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not modify files in frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui."
+  ],
+  "nonGoals": [
+    "Do not add new authentication providers beyond Internet Identity.",
+    "Do not build an admin UI to edit certificate fields unless explicitly requested.",
+    "Do not introduce external databases or third-party storage/services."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

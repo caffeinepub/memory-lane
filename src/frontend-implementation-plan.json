@@ -1,0 +1,38 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Update Founder’s Certificate modal rendering and download filename",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Update FounderCertificateModal canvas rendering to use FounderCertificate fields consistently and remove any mismatched product naming in visible copy.",
+      "acceptanceCriteria": [
+        "When a certificate exists, the rendered canvas reflects the updated backend certificate values (e.g., name, role, mission, dateIssued, signature) and includes the certificateTitle and/or description in the layout.",
+        "The modal title/description text and the canvas text do not reference a mismatched product name (all user-facing strings are consistent).",
+        "The certificate remains readable and visually well-formatted (no obvious text overlap for typical mission/description lengths)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FounderCertificateModal.tsx",
+          "operation": "modify",
+          "description": "Update the modal header copy to avoid hardcoded product/app naming (or derive any such text from the loaded certificate data when available). Update canvas drawing to use the FounderCertificate fields consistently: render cert.certificateTitle prominently (instead of hardcoded titles), and incorporate cert.description and cert.mission in the layout with robust wrapping/spacing so typical lengths don’t overlap other elements (e.g., constrain max lines / adjust font size / allocate separate sections). Remove hardcoded canvas watermark/app name strings so all visible copy stays consistent with backend-provided certificate content."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Derive the downloaded certificate PNG filename from loaded certificate data rather than a hardcoded person-specific name.",
+      "acceptanceCriteria": [
+        "Downloading the certificate produces a PNG whose filename is derived from the loaded certificate data (and is not hardcoded to a specific person).",
+        "The downloaded image is the same canvas content shown in the modal."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FounderCertificateModal.tsx",
+          "operation": "modify",
+          "description": "Replace the hardcoded download filename with a sanitized, data-derived filename (e.g., based on certificate.name and certificate.dateIssued). Ensure the download still uses the current canvasRef content shown in the modal, and handle missing/empty fields with a safe fallback filename."
+        }
+      ]
+    }
+  ]
+}

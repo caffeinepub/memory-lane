@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router integration, managing routes for Feed and Analytics Dashboard pages with authentication state, profile setup modal, and theme provider wrapping the router.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including user profiles, posts, comments, reactions, founder's certificate, app statistics, analytics data, and admin role checking with proper cache invalidation.",
+  "frontend/src/components/Header.tsx": "Application header with branding, navigation between Feed and Analytics pages, theme toggle, profile button, login/logout functionality, and community statistics display.",
+  "frontend/src/components/Footer.tsx": "Footer component with copyright, caffeine.ai attribution, and a button to access the founder's certificate modal.",
+  "frontend/src/components/Feed.tsx": "Main feed component displaying posts in an Instagram-like card grid layout (2-3 columns on desktop, 1 on mobile) with fade-in animations, enhanced typography, and responsive spacing for modern social media aesthetic.",
+  "frontend/src/components/PostCard.tsx": "Individual post card with Instagram-style design featuring proper useEffect-based image URL management to prevent render-time state updates, user profile modal integration, and interactive reactions/comments with smooth animations.",
+  "frontend/src/components/CreatePostButton.tsx": "Button component that opens the create post modal for sharing new memories.",
+  "frontend/src/components/CreatePostModal.tsx": "Modal dialog for creating new posts with title, story, and optional image upload with progress tracking.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal that appears on first login to collect user's name for their profile.",
+  "frontend/src/components/UserProfileModal.tsx": "Modal displaying user profile information using the public-safe getUserProfile method, showing their shared memories and total reactions received without requiring admin permissions.",
+  "frontend/src/index.css": "Global styles with OKLCH color system featuring warm rose/pink tones and custom utility class for text line clamping to support Instagram-like post previews.",
+  "frontend/src/components/FounderCertificateModal.tsx": "Modal component that displays and downloads the founder's certificate with canvas-based rendering using backend certificate fields (certificateTitle, description, mission) consistently throughout, dynamic modal header text, and data-derived download filename based on certificate name and date.",
+  "frontend/src/pages/AnalyticsDashboard.tsx": "Enhanced analytics dashboard page with background images for visual depth, improved card layouts featuring soft gradients and accent borders, analytics icons beside metrics, refined typography with emphasis on totals, warm-toned charts matching the rose/pink palette, and smooth hover animations for a modern, lively design.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom animations (fade-in, slide-in, bounce-in) for Instagram-like interactive transitions and smooth visual effects throughout the application."
+}
